@@ -7,10 +7,17 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Teacher {
+  name          String
+  subject       String
+  email         String @id
+  contactNumber String
+  formClass     Class?
+}
+
+model Class {
+  level            String
+  name             String  @id
+  formTeacher      Teacher @relation(fields: [formTeacherEmail], references: [email])
+  formTeacherEmail String  @unique
 }
