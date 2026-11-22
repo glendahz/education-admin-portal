@@ -17,6 +17,10 @@ coverage/
 *.log
 npm-debug.log*
 
+# Prisma
+.prisma/
+**/src/generated/
+
 # Editor / OS
 .vscode/
 .idea/
