@@ -1,7 +1,8 @@
-import type { CSSProperties } from "react";
 import { ConfigProvider, Layout } from "antd";
+import type { CSSProperties } from "react";
 import { Navigate, Route, Routes } from "react-router";
 import NavBar from "./components/NavBar";
+import TeachersPage from "./features/teachers/TeachersPage";
 import { appTheme } from "./theme";
 
 const { Content } = Layout;
@@ -17,7 +18,7 @@ function App() {
         <NavBar />
         <Content style={contentStyle}>
           <Routes>
-            <Route path="/teachers" element={<p>[Teacher Page]</p>} />
+            <Route path="/teachers" element={<TeachersPage />} />
             <Route path="/classes" element={<p>[Class Page]</p>} />
             <Route path="*" element={<Navigate to="/classes" replace />} />
           </Routes>
