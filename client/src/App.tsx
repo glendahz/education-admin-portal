@@ -2,6 +2,7 @@ import { ConfigProvider, Layout } from "antd";
 import type { CSSProperties } from "react";
 import { Navigate, Route, Routes } from "react-router";
 import NavBar from "./components/NavBar";
+import AddTeacherForm from "./features/teachers/AddTeacherForm";
 import TeachersPage from "./features/teachers/TeachersPage";
 import { appTheme } from "./theme";
 
@@ -18,6 +19,7 @@ function App() {
         <NavBar />
         <Content style={contentStyle}>
           <Routes>
+            <Route path="/teachers/new" element={<AddTeacherForm />} />
             <Route path="/teachers" element={<TeachersPage />} />
             <Route path="/classes" element={<p>[Class Page]</p>} />
             <Route path="*" element={<Navigate to="/classes" replace />} />

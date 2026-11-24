@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { PlusOutlined } from "@ant-design/icons";
 import { Alert, Button, Card, Spin, Typography } from "antd";
+import { useNavigate } from "react-router";
 import { getTeachers } from "../../api/teachers";
 import EmptyState from "../../components/EmptyState";
 import type { TeacherRecord } from "../../types/teacher";
 import TeachersTable from "./TeachersTable";
 
 function TeachersPage() {
+  const navigate = useNavigate();
   const [teachers, setTeachers] = useState<TeacherRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,6 +32,7 @@ function TeachersPage() {
       <EmptyState
         description="There are no existing teachers yet."
         actionLabel="Add Teacher"
+        onAction={() => navigate("/teachers/new")}
       />
     );
   } else {
@@ -50,7 +53,11 @@ function TeachersPage() {
           Teachers
         </Typography.Title>
         {teachers !== null && teachers.length > 0 && (
-          <Button type="primary" icon={<PlusOutlined />}>
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            onClick={() => navigate("/teachers/new")}
+          >
             Add Teacher
           </Button>
         )}
