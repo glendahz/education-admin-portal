@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { PlusOutlined } from "@ant-design/icons";
 import { Alert, Button, Card, Spin, Typography } from "antd";
+import { useNavigate } from "react-router";
 import { getClasses } from "../../api/classes";
 import EmptyState from "../../components/EmptyState";
 import type { ClassRecord } from "../../types/class";
 import ClassesTable from "./ClassesTable";
 
 function ClassesPage() {
+  const navigate = useNavigate();
   const [classes, setClasses] = useState<ClassRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,6 +32,7 @@ function ClassesPage() {
       <EmptyState
         description="There are no existing classes yet."
         actionLabel="Add Class"
+        onAction={() => navigate("/classes/new")}
       />
     );
   } else {
@@ -50,7 +53,11 @@ function ClassesPage() {
           Classes
         </Typography.Title>
         {classes !== null && classes.length > 0 && (
-          <Button type="primary" icon={<PlusOutlined />}>
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            onClick={() => navigate("/classes/new")}
+          >
             Add Class
           </Button>
         )}
