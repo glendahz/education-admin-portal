@@ -78,8 +78,7 @@ from Git. It is recreated with `npx prisma generate` during setup.
 ### Prerequisites
 
 - **Node.js 22** (see [.nvmrc](.nvmrc))
-- **PostgreSQL**
-- **PostgreSQL Database**: A dedicated empty database is required as the application's tables will be created in the configured dstabase. An existing PostgreSQL database can be used, or a new one can be created as described below.
+- **PostgreSQL Database**: A dedicated empty database is required as the application's tables will be created in the configured database. An existing PostgreSQL database can be used, or a new one can be created as described below.
 
 #### Optional: Create database
 
@@ -189,12 +188,12 @@ Error responses use 4xx/5xx status codes with this body format:
 { "error": "A meaningful error message" }
 ```
 
-| Status | Cause                                              |
-| ------ | -------------------------------------------------- |
-| `400`  | Missing or invalid fields. (E.g. duplicate fields) |
-| `404`  | Unknown route                                      |
-| `413`  | Request body exceeds the JSON body limit           |
-| `500`  | Unexpected server or database failure              |
+| Status | Cause                                               |
+| ------ | --------------------------------------------------- |
+| `400`  | Missing or invalid fields. (E.g. duplicate records) |
+| `404`  | Unknown route                                       |
+| `413`  | Request body exceeds the JSON body limit            |
+| `500`  | Unexpected server or database failure               |
 
 ## Data model
 
